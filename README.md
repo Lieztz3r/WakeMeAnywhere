@@ -14,7 +14,7 @@ Requires Android 8.0 (Android 26) or later. You can also [download the full APK 
 
 ## Privacy
 
-Location used to trigger alarms is processed on the phone and is not sent to the developer. The map requests tiles from OpenFreeMap. Place searches and reverse-geocoding requests can send search text, approximate area or selected coordinates to Nominatim. Optional live location sharing is encrypted on the device before it is relayed through ntfy; the relay still sees connection metadata. Read the [full privacy policy](PRIVACY.md).
+Location used to trigger alarms is processed on the phone and is not sent to the developer. The map requests tiles from OpenFreeMap. Place searches and reverse-geocoding requests can send search text, approximate area or selected coordinates to Nominatim. While an arrival alarm is armed, the traveller's position and the destination are sent to the OpenStreetMap routing service run by FOSSGIS (or to TomTom, only if you add your own key) to compute travel time by road; you can turn this off in Settings. Contacts are read on the phone only if you choose to invite people from them, and are never uploaded. Optional live location sharing is encrypted on the device before it is relayed through ntfy; the relay still sees connection metadata. Read the [full privacy policy](PRIVACY.md).
 
 This repository distributes ready-to-install releases and end-user information; it does not contain the development source code.
 
@@ -36,6 +36,6 @@ Requiere Android 8.0 (Android 26) o posterior. También puedes [descargar el APK
 
 ## Privacidad
 
-La ubicación que activa alarmas se procesa en el teléfono y no se envía al desarrollador. El mapa solicita teselas a OpenFreeMap. Las búsquedas de lugares y la resolución del nombre de un punto pueden enviar texto de búsqueda, una zona aproximada o coordenadas seleccionadas a Nominatim. Si activas la ubicación en vivo, se cifra en el dispositivo antes de enviarse por ntfy; el relé aún ve metadatos de conexión. Consulta la [política de privacidad completa](PRIVACY.md).
+La ubicación que activa alarmas se procesa en el teléfono y no se envía al desarrollador. El mapa solicita teselas a OpenFreeMap. Las búsquedas de lugares y la resolución del nombre de un punto pueden enviar texto de búsqueda, una zona aproximada o coordenadas seleccionadas a Nominatim. Mientras una alarma de llegada está armada, la posición de quien viaja y el destino se envían al servicio de rutas de OpenStreetMap que opera FOSSGIS (o a TomTom, solo si pones tu propia clave) para calcular el tiempo por calles; se puede desactivar en Ajustes. Los contactos se leen en el teléfono solo si eliges invitar desde ellos, y nunca se suben. Si activas la ubicación en vivo, se cifra en el dispositivo antes de enviarse por ntfy; el relé aún ve metadatos de conexión. Consulta la [política de privacidad completa](PRIVACY.md).
 
 Este repositorio distribuye versiones listas para instalar e información para usuarios; no contiene el código fuente de desarrollo.
