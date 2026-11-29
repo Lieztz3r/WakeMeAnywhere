@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Invitación · Wake Me Anywhere</title>
+<style>
+  :root { --bg: #f7f7fc; --card: #ffffff; --text: #1a1b24; --muted: #5a5b6e; --accent: #3f4fd0; --on-accent: #ffffff; --line: #dedeea; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0e1020; --card: #1b1e38; --text: #e4e4f2; --muted: #b0b2c8; --accent: #bac3ff; --on-accent: #0b1e86; --line: #2c304e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px; background: var(--bg); color: var(--text);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { width: 100%; max-width: 420px; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 28px 22px; }
+  h1 { font-size: 1.4rem; line-height: 1.25; margin: 0 0 8px; }
+  p { margin: 0 0 14px; color: var(--muted); }
+  .btn { display: block; width: 100%; text-align: center; text-decoration: none; border-radius: 999px; padding: 14px 18px; font-weight: 600; margin-top: 10px; border: 0; font-size: 1rem; cursor: pointer; }
+  .primary { background: var(--accent); color: var(--on-accent); }
+  .ghost { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+  .small { font-size: .85rem; margin-top: 18px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Te invitaron a ver una ubicación en vivo</h1>
+  <p id="lead">Abre la invitación con Wake Me Anywhere para conectarse. Las posiciones viajan cifradas de extremo a extremo; esta página no guarda ni envía nada.</p>
+  <a id="open" class="btn primary" href="#">Abrir en Wake Me Anywhere</a>
+  <a id="get" class="btn ghost" href="https://github.com/Lieztz3r/WakeMeAnywhere/releases/latest/download/WakeMeAnywhere.apk">Descargar la app (Android)</a>
+  <button id="copy" class="btn ghost" type="button">Copiar invitación</button>
+  <p id="bad" class="small hidden">Este enlace está incompleto. Pide que te lo envíen de nuevo.</p>
+  <p class="small">¿Ya instalaste la app? Vuelve a tocar el enlace del mensaje, o copia la invitación y pégala en Personas.</p>
+</main>
+<script>
+  (function () {
+    var PKG = "cl.krateroi.wakemeanywhere";
+    var FALLBACK = "https://github.com/Lieztz3r/WakeMeAnywhere/releases/latest";
+    var raw = location.hash.replace(/^#/, "") || location.search.replace(/^\?/, "");
+    var p = new URLSearchParams(raw);
+    var ok = p.get("t") && p.get("k");
+    if (!ok) {
+      document.getElementById("bad").classList.remove("hidden");
+      document.getElementById("open").classList.add("hidden");
+      document.getElementById("copy").classList.add("hidden");
+      return;
+    }
+    if (!p.get("s")) p.set("s", "https://ntfy.sh");
+    var name = (p.get("n") || "").trim().slice(0, 40);
+    if (name) {
+      document.getElementById("title").textContent = name + " te invita a ver su ubicación en vivo";
+    }
+    var query = p.toString();
+    var scheme = "wakeme://peer?" + query;
+    var android = /Android/i.test(navigator.userAgent);
+    var intent = "intent://peer?" + query + "#Intent;scheme=wakeme;package=" + PKG +
+      ";S.browser_fallback_url=" + encodeURIComponent(FALLBACK) + ";end";
+    var open = document.getElementById("open");
+    open.href = android ? intent : scheme;
+    document.getElementById("copy").addEventListener("click", function () {
+      var text = (name || "Alguien") + " te invita a ver su ubicación en vivo en Wake Me Anywhere:\n" + location.href;
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () {
+        document.getElementById("copy").textContent = "Copiada";
+      });
+    });
+    if (android) setTimeout(function () { location.replace(intent); }, 250);
+  })();
+</script>
+</body>
+</html>
